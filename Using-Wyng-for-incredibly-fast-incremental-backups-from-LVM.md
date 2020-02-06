@@ -27,6 +27,8 @@ $ sudo wyng --local=myvg/mypool --dest=internal:/mnt/backups arch-init
 ```
 The above command will point Wyng to our local LVM storage pool at "myvg/mypool". On a Qubes system this setting would be "qubes_dom0/pool00". We're also pointing to an "internal:" destination which in this case is simply a filesystem mounted at "/mnt/backups".
 
+In addition to locally mounted filesystems, Wyng can also backup to remote systems via the `ssh` protocol.
+
 ## Create an initial backup
 To start backing up volumes we can now simply `add` the volume names to the configuration and then tell Wyng to `send` them...
 ```
@@ -51,7 +53,7 @@ Volume : documents
 ```
 Since these are initial (full) backups, they will take about as long and use about as much disk space as with other backup tools. However, any time we perform a `send` in the future, Wyng will automatically go into its fast incremental mode. We can keep adding more volumes as we wish and Wyng will automatically know to do a full backup on their first session. Also notice the "backup session" is identified as the current local date-time starting with the year and ending with seconds.
 
-Subsequent backups will always be incremental should run quite fast. We need only tell Wyng to `send`...
+Subsequent backups will always be incremental and should run quite fast. We need only tell Wyng to `send`:
 ```
 $ time sudo wyng send
 Preparing snapshots...
