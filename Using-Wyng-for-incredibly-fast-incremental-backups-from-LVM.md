@@ -6,11 +6,13 @@ Wyng also takes a cue from OS X Time Machine, permitting quick recovery of disk 
 
 ## Prerequisites
 
-The local system (the source to be backed-up) currently must be running Linux with at least Python 3.5 and thin-provisioning-tools installed. A thin LVM [storage pool](https://www.tecmint.com/setup-thin-provisioning-volumes-in-lvm/) should also be setup to hold the local volumes. On a Qubes OS system, thin LVM was probably setup when the OS was installed; on Ubuntu or other Linux some further configuration (such as creating the pool within the volume group) is probably required even if it was installed to LVM format – see the linked tecmint article for exmaples.
+The local system (the source to be backed-up) currently must be running Linux with at least Python 3.5 and thin-provisioning-tools installed. A thin LVM [storage pool](https://www.tecmint.com/setup-thin-provisioning-volumes-in-lvm/) should also be setup to hold the local volumes. On a Qubes OS system, thin LVM was probably setup when the OS was installed; on Ubuntu or other Linux some further configuration (such as creating the pool within the volume group) is probably required even if it was installed to LVM format – see the linked Tecmint article for examples.
 
 ## Getting Wyng
 
-Wyng is currently available from [github](https://github.com/tasket/wyng-backup), just use the _Clone or Download_ button. The program itself is simply the 'wyng' file, which requires at least Python version 3.5 to run; this can be placed wherever you choose, such as '/usr/local/bin'. The LVM _thin-provisioning-tools_ package is also required to make backups.
+Wyng is currently available from [github](https://github.com/tasket/wyng-backup), just use the _Clone or Download_ button (also, my GPG public key is available if you wish to verify in git).
+
+The program itself is simply the 'wyng' file, which requires at least Python version 3.5 to run; this can be placed wherever you choose, such as '/usr/local/bin'. The LVM _thin-provisioning-tools_ package is also required to make backups.
 
 ```
 $ unzip wyng-backup-master.zip
@@ -106,6 +108,6 @@ Another of Wyng's features is a snapshot-rotation method that saves space on the
 
 ## Wrap up
 
-As you might have guessed by now, backing up whole volumes with Wyng is somewhat like using `zfs send` on disk images but without the special requirement of running ZFS on the backup drive or server. Being oriented to whole-volumes its well-suited to virtual machines, docker containers, etc. – especially where protecting the admin environment is important (mounting guest filesystems can be risky). It also leverages a copy-on-write technology that can be found on any modern Linux system; Thin LVM is there waiting for us to use it, and I think more people should try it out!
+As you might have guessed by now, backing up whole volumes with Wyng is somewhat like using `zfs send` on disk images but without the special requirement of running ZFS on the backup drive or server. Being oriented to whole volumes its well-suited to virtual machines, docker containers, etc. – especially where protecting the admin environment is important (mounting guest filesystems can be risky). Wyng also leverages a copy-on-write technology that can be found on any modern Linux system; Thin LVM is there waiting for us to use it, and I think more people should try it out!
 
 For an overview and details on all of Wyng's functions, please see the project [Readme](https://github.com/tasket/wyng-backup). You can also contact the author via [email](mailto:tasket@posteo.net) or on ubuntuforums.org or the qubes-users mailing list.
