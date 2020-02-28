@@ -110,6 +110,8 @@ Another of Wyng's features is a snapshot-rotation method that saves space on the
 
 ## Wrap up
 
-As you might have guessed by now, backing up whole volumes with Wyng is somewhat like using `zfs send` on disk images but without the special requirement of running ZFS on the backup drive or server. Being oriented to whole volumes its well-suited to virtual machines, docker containers, etc. – especially where protecting the admin environment is important (mounting guest filesystems can be risky). Wyng also leverages a copy-on-write technology that can be found on any modern Linux system; Thin LVM is there waiting for us to use it, and I think more people should try it out!
+As you might have guessed by now, backing up whole volumes with Wyng is somewhat like using `zfs send` on disk images but without the special requirement of running ZFS on the backup drive or server. Wyng leverages a copy-on-write technology that can be found on any modern Linux system; Thin LVM is there waiting for us to use it, and I think more people should try it out!
+
+Being oriented to block-level access Wyng is also well-suited to virtual machines, Docker containers, etc. – especially on systems where the admin environment requires very tight security (mounting guest filesystems can be risky). 
 
 For an overview and details on all of Wyng's functions, please see the project [Readme](https://github.com/tasket/wyng-backup). You can also contact the author via [email](mailto:tasket@posteo.net) or on ubuntuforums.org or the qubes-users mailing list.
