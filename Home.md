@@ -1,1 +1,1 @@
-Welcome to the wyng-backup wiki!
+A Wyng Howto for Linux systems: [Making Incredibly Fast LVM Backups](https://github.com/tasket/wyng-backup/wiki/Making-incredibly-fast-LVM-backups-with-Wyng)
